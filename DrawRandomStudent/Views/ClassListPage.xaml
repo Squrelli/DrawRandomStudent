@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DrawRandomStudent.Views.ClassListPage"
+             Title="ClassListPage"
+             StyleClass="ContentPage">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="20" RowSpacing="20" BackgroundColor="#2C3E50">
+
+        <HorizontalStackLayout Grid.Row="0" Spacing="10">
+            <Entry x:Name="StudentNameEntry" 
+                   StyleClass="entry-input"
+                   Placeholder="Imię i nazwisko ucznia"
+                   HorizontalOptions="FillAndExpand"/>
+
+            <Button x:Name="AddButton"
+                    Text="Dodaj" 
+                    Clicked="OnAddStudentClicked"
+                    StyleClass="button-success"
+                    WidthRequest="80" />
+        </HorizontalStackLayout>
+
+        <Button Grid.Row="1" 
+                Text="🔄 Wyzeruj liczniki" 
+                Clicked="OnResetAnswersClicked"
+                StyleClass="button-warning" />
+
+        <Frame Grid.Row="2" 
+               StyleClass="frame-list"
+               Padding="0">
+            <CollectionView x:Name="StudentsView" 
+                            SelectionMode="None"
+                            VerticalOptions="FillAndExpand">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame StyleClass="frame-student">
+                            <Grid ColumnDefinitions="*,80,80" ColumnSpacing="10">
+                                <VerticalStackLayout Grid.Column="0" Spacing="5">
+                                    <Label Text="{Binding Name}" 
+                                           StyleClass="label-subtitle" />
+                                    <Label Text="{Binding DrawsUntilEligible, StringFormat='Losowań do odblokowania: {0}'}" 
+                                           StyleClass="label-small" />
+                                </VerticalStackLayout>
+
+                                <CheckBox Grid.Column="1"
+                                          IsChecked="{Binding IsPresent}"
+                                          VerticalOptions="Center"
+                                          HorizontalOptions="Center"
+                                          CheckedChanged="OnPresenceChanged" />
+
+                                <Button Grid.Column="2" 
+                                        Text="🗑️" 
+                                        Clicked="OnDeleteStudentClicked"
+                                        StyleClass="button-danger" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Frame>
+    </Grid>
+</ContentPage>

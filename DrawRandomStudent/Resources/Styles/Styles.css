@@ -1,0 +1,45 @@
+﻿* {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+#TitleLabel {
+    color: #fff;
+    background-color: #39AAAA;
+}
+NavigationPage {
+    -maui-bar-background-color: #000;
+    -maui-bar-text-color: white;
+}
+.ContentPage {
+    background-color: #092A2A;
+}
+.frame-primary {
+    background-color: #303030;
+}
+#ClassPicker {
+    background-color: #111;
+    color: #fff;
+}
+.MainPageButton {
+    background-color: #333;
+    color: #fff;
+    
+}
+.button-danger {
+    background-color: #f33;
+    color: #fff;
+}
+#StudentsView {
+    background-color: #222;
+}
+.frame-student {
+    background-color: #111;
+}
+#WheelLabel {
+    background-color: transparent;
+}
+#WheelGrid {
+    background-color: transparent;
+}
+.frame-wheel {
+    background-color: #39AAAA;
+}

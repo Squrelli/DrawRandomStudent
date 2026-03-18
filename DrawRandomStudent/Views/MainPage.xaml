@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DrawRandomStudent.Views.MainPage"
+             StyleClass="ContentPage">
+    
+    <VerticalStackLayout StyleClass="vertical-stack-main">
+
+        <Label x:Name="TitleLabel" 
+               Text="🎓 System Losowania Uczniów" />
+
+        <Frame StyleClass="frame-primary">
+            <VerticalStackLayout StyleClass="vertical-stack-compact">
+                <Label Text="Zarządzaj klasami i losuj uczniów!" 
+                       StyleClass="label-body" />
+                
+                <Button x:Name="NewClassBtn" 
+                        Text="+ Nowa klasa" 
+                        Clicked="OnNewClassClicked"
+                        StyleClass="MainPageButton" />
+
+                <Picker x:Name="ClassPicker" 
+                        Title="Wybierz klasę..."
+                        SelectedIndexChanged="OnClassSelected"/>
+
+                <Button x:Name="ManageBtn" 
+                        Text="✏️ Zarządzaj listą" 
+                        Clicked="OnManageClicked"
+                        IsEnabled="False"
+                        StyleClass="MainPageButton"/>
+
+                <Button x:Name="DrawBtn" 
+                        Text="🎲 Losuj ucznia" 
+                        Clicked="OnDrawClicked"
+                        IsEnabled="False"
+                        StyleClass="MainPageButton"/>
+            </VerticalStackLayout>
+        </Frame>
+    </VerticalStackLayout>
+
+
+</ContentPage>

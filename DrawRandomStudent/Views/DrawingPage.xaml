@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DrawRandomStudent.Views.DrawingPage"
+             Title="DrawingPage"
+             StyleClass="ContentPage">
+    <VerticalStackLayout StyleClass="drawing-main">
+
+        <Frame StyleClass="frame-wheel">
+            <Grid x:Name="WheelGrid" 
+                  WidthRequest="300" 
+                  HeightRequest="300"
+                  HorizontalOptions="Center"
+                  VerticalOptions="Center">
+                <Label x:Name="WheelLabel" 
+                       Text="🎲" 
+                       FontSize="80"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       TextColor="White" />
+            </Grid>
+        </Frame>
+
+        <Frame x:Name="ResultFrame" 
+               StyleClass="frame-success"
+               IsVisible="False">
+            <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Label Text="Wylosowany uczeń:" 
+                       StyleClass="label-success" />
+                <Label x:Name="ResultLabel" 
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="#2C3E50"
+                       HorizontalOptions="Center"
+                       Text="" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <Frame x:Name="NoStudentsFrame" 
+               StyleClass="frame-warning"
+               IsVisible="False">
+            <VerticalStackLayout Spacing="15" HorizontalOptions="FillAndExpand">
+                <Label Text="Wszyscy uczniowie odpowiedzieli!" 
+                       StyleClass="label-warning" />
+                <Label Text="Liczniki odpowiedzi zostały wyzerowane. Możesz kontynuować losowanie!" 
+                       StyleClass="label-body" />
+                <Button Text=" Wyzeruj liczniki ręcznie" 
+                        Clicked="OnResetAnswersClicked"
+                        StyleClass="button-warning" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <Button x:Name="DrawButton" 
+                Text="🎲 LOSUJ!" 
+                Clicked="OnDrawButtonClicked"
+                StyleClass="button-primary-large" />
+
+        <Button x:Name="ResetButton" 
+                Text="Nowe losowanie" 
+                Clicked="OnResetClicked"
+                StyleClass="button-neutral"
+                IsVisible="False" />
+    </VerticalStackLayout>
+</ContentPage>
